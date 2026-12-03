@@ -45,7 +45,7 @@ export const HERO_DATA = {
   doctorName: "Dr. Preeti Kadu",
   doctorTitle: "Cosmetic / Aesthetic Dentist",
   doctorBadge: "16+ Years of Experience",
-  doctorImage: "/dental-assets/dr-preeti-kadu-original.jpg",
+  doctorImage: "/dental-assets/dr-preeti-kadu-portrait.jpg",
 };
 
 export const HERO_QUICK_SERVICES = [

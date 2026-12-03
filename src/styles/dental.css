@@ -715,7 +715,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: 54% 24%;
+  transform: scale(1.18);
+  transform-origin: 54% 32%;
   filter: contrast(1.04) brightness(1.03);
 }
 
