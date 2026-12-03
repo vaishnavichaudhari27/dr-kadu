@@ -253,17 +253,17 @@ export default function TreatmentsSection({ onSelectTreatment, onViewAll }) {
 
       {/* Sweeping Red-White-Blue Bottom Corner Waves */}
       <div className="ts-wave-left" aria-hidden="true">
-        <svg viewBox="0 0 280 90" preserveAspectRatio="none">
-          <path d="M0,12 C90,34 180,62 280,90 L0,90 Z" fill="#D92525" />
-          <path d="M0,34 C80,52 155,72 230,90 L0,90 Z" fill="#FFFFFF" opacity="0.9" />
-          <path d="M0,54 C70,66 130,78 185,90 L0,90 Z" fill="#0878D1" />
+        <svg viewBox="0 0 360 88" preserveAspectRatio="none">
+          <path d="M0,20 C110,36 220,62 360,88 L0,88 Z" fill="#D92525" />
+          <path d="M0,38 C100,50 195,70 300,88 L0,88 Z" fill="#FFFFFF" opacity="0.92" />
+          <path d="M0,56 C85,66 165,78 245,88 L0,88 Z" fill="#0878D1" />
         </svg>
       </div>
       <div className="ts-wave-right" aria-hidden="true">
-        <svg viewBox="0 0 340 105" preserveAspectRatio="none">
-          <path d="M340,8 C235,38 140,72 15,105 L340,105 Z" fill="#D92525" />
-          <path d="M340,34 C245,58 160,82 65,105 L340,105 Z" fill="#FFFFFF" opacity="0.9" />
-          <path d="M340,58 C255,76 180,90 110,105 L340,105 Z" fill="#0878D1" />
+        <svg viewBox="0 0 420 96" preserveAspectRatio="none">
+          <path d="M420,14 C295,38 175,68 20,96 L420,96 Z" fill="#D92525" />
+          <path d="M420,36 C305,56 195,78 75,96 L420,96 Z" fill="#FFFFFF" opacity="0.92" />
+          <path d="M420,58 C315,72 220,86 125,96 L420,96 Z" fill="#0878D1" />
         </svg>
       </div>
 
