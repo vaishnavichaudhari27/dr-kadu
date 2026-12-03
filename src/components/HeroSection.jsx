@@ -1,370 +1,82 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Award,
-  Calendar,
-  Check,
-  ChevronRight,
-  Cpu,
-  HeartHandshake,
-  Play,
-  Users,
-} from 'lucide-react';
-import {
-  CLINIC_STATS,
-  HERO_DATA,
-  HERO_QUICK_SERVICES,
-} from '../data/clinicData';
-
-const FEATURE_ICONS = {
-  team: Users,
-  tech: Cpu,
-  care: HeartHandshake,
-};
-
-function AnimatedCounter({
-  target,
-  suffix = '',
-  decimals = 0,
-  formatLocale = false,
-  active,
-}) {
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-    const duration = 1400;
-    const startTime = performance.now();
-    let rafId;
-
-    const tick = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(target * eased);
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setDisplay(target);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [active, target]);
-
-  const formatted =
-    decimals > 0
-      ? display.toFixed(decimals)
-      : formatLocale
-        ? Math.round(display).toLocaleString('en-US')
-        : Math.round(display).toString();
-
-  return (
-    <span>
-      {formatted}
-      {suffix}
-    </span>
-  );
-}
+import { HERO_DATA } from '../data/clinicData';
+import HeroFeatures from './HeroFeatures';
+import HeroButtons from './HeroButtons';
+import DentalVisual from './DentalVisual';
+import DoctorPortrait from './DoctorPortrait';
+import StatisticsPanel from './StatisticsPanel';
 
 /**
- * Hero section matching the reference layout with KD Logo Red, Royal Blue,
- * and White branding, 3D orthodontic tooth, untouched Dr. Preeti Kadu portrait,
- * statistics bar, and quick-service preview strip.
+ * Full-viewport (1440x900 single-screen) cinematic hero section matching
+ * the exact reference screenshot composition.
  */
-export default function HeroSection({ onBookAppointment, onSelectQuickService }) {
-  const statsRef = useRef(null);
-  const [statsInView, setStatsInView] = useState(false);
-
-  useEffect(() => {
-    const el = statsRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStatsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const handleViewTreatments = () => {
-    const target = document.getElementById('treatments');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
+export default function HeroSection({ onBookAppointment, onViewTreatments }) {
   return (
     <section id="hero" className="hero-section">
-      {/* Light Clinic Interior Backdrop & Soft Blue/Red Glows */}
+      {/* Real Dental Clinic Interior Photograph Background */}
       <div className="hero-bg-layer" aria-hidden="true">
-        <img
-          src="/dental-assets/hero-clinic-interior.png"
-          alt=""
-          className="hero-bg-image hero-parallax"
-        />
-        <img
-          src="/dental-assets/hero-bokeh-bg.png"
-          alt=""
-          className="hero-bg-bokeh"
-        />
+        <div className="hero-bg-photo hero-parallax" />
+        <div className="hero-overlay" />
+        <div className="hero-light-streak streak-1" />
+        <div className="hero-light-streak streak-2" />
+        <div className="hero-particle p-1" />
+        <div className="hero-particle p-2" />
+        <div className="hero-particle p-3" />
       </div>
 
-      <div className="hero-overlay" aria-hidden="true" />
-      <div className="hero-orb hero-orb-1" aria-hidden="true" />
-      <div className="hero-orb hero-orb-2" aria-hidden="true" />
-
-      <div className="dental-container">
+      {/* Main 3-Column Composition + Bottom Statistics Panel */}
+      <div className="hero-shell hero-inner-layout">
         <div className="hero-grid">
-          {/* Left Hero Copy & CTAs */}
+          {/* LEFT: Eyebrow, Heading, Subtitle, Features, CTAs */}
           <div className="hero-left">
-            <div className="hero-eyebrow hero-reveal">{HERO_DATA.eyebrow}</div>
+            <div className="hero-eyebrow hero-line-anim">
+              <span>{HERO_DATA.eyebrow}</span>
+              <span className="hero-eyebrow-line" aria-hidden="true" />
+            </div>
 
-            <h1 className="hero-title hero-reveal">
-              {HERO_DATA.titleLine1}
-              <br />
-              {HERO_DATA.titleLine2}
-              <br />
-              {HERO_DATA.titleLine3Before}{' '}
-              <span className="hero-title-red">
-                {HERO_DATA.titleLine3Red}
-                <svg
-                  viewBox="0 0 240 22"
-                  fill="none"
-                  className="hero-smile-curve"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 15C72 3 168 3 234 14"
-                    stroke="#D92525"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+            <h1 className="hero-title hero-line-anim">
+              <span className="hero-title-line">{HERO_DATA.titleLine1}</span>
+              <span className="hero-title-line">{HERO_DATA.titleLine2}</span>
+              <span className="hero-title-line">
+                {HERO_DATA.titleLine3Before}{' '}
+                <span className="hero-dentistry-pill">{HERO_DATA.titleLine3Red}</span>
               </span>
             </h1>
 
-            <p className="hero-subtitle hero-reveal">{HERO_DATA.subtitle}</p>
+            <p className="hero-subtitle hero-sub-anim">{HERO_DATA.subtitle}</p>
 
-            {/* Three Horizontal Feature Highlights */}
-            <div className="hero-features hero-reveal">
-              {HERO_DATA.features.map((feat) => {
-                const IconComp = FEATURE_ICONS[feat.id];
-                return (
-                  <div key={feat.id} className="hero-feature-item">
-                    <div className="hero-feature-icon">
-                      <IconComp size={19} strokeWidth={2.1} />
-                    </div>
-                    <div className="hero-feature-text">
-                      <span>{feat.line1}</span>
-                      <span>{feat.line2}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <HeroFeatures />
 
-            {/* Dual CTA Buttons */}
-            <div className="hero-cta-row hero-reveal">
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-book-red"
-                onClick={onBookAppointment}
-              >
-                <Calendar size={17} />
-                <span>Book An Appointment</span>
-                <ChevronRight size={17} strokeWidth={2.6} />
-              </motion.button>
-
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-view-treatments"
-                onClick={handleViewTreatments}
-              >
-                <span>View Treatments</span>
-                <span className="btn-play-circle">
-                  <Play size={11} fill="currentColor" />
-                </span>
-              </motion.button>
-            </div>
+            <HeroButtons
+              onBookAppointment={onBookAppointment}
+              onViewTreatments={onViewTreatments}
+            />
           </div>
 
-          {/* Right Column: 3D Tooth + Untouched Original Dr. Preeti Kadu Circular Portrait */}
-          <div className="hero-right hero-reveal">
-            <div className="hero-visual-stage">
-              {/* 3D Orthodontic Tooth on Pedestal */}
-              <motion.div
-                className="hero-3d-tooth-wrap"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <img
-                  src="/dental-assets/tooth-braces-3d.png"
-                  alt="3D Orthodontic Tooth"
-                  className="hero-3d-tooth-img"
-                />
-              </motion.div>
+          {/* CENTER: 3D Braces Tooth Visual */}
+          <DentalVisual />
 
-              {/* Circular Doctor Portrait with Red-to-Blue Glowing Border */}
-              <div className="hero-portal-wrap">
-                <div className="hero-glow-circle">
-                  <div className="hero-portrait-frame">
-                    <img
-                      src={HERO_DATA.doctorImage}
-                      alt="Dr. Preeti Kadu - Cosmetic and Aesthetic Dentist in Viman Nagar, Pune"
-                      className="hero-doctor-img"
-                    />
-                  </div>
-                </div>
-
-                {/* Signature */}
-                <div className="hero-signature-wrap" aria-hidden="true">
-                  <span className="hero-signature">Dr. Preeti Kadu</span>
-                  <svg viewBox="0 0 180 14" fill="none" className="hero-signature-line">
-                    <path
-                      d="M4 10C55 3 125 3 176 7"
-                      stroke="#D92525"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-
-                {/* Floating White Info Card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.45, duration: 0.6 }}
-                  className="hero-glass-card"
-                >
-                  <div className="hero-card-tooth-badge">
-                    <img
-                      src="/dental-assets/icon-tooth.png"
-                      alt=""
-                      className="hero-card-badge-icon"
-                    />
-                  </div>
-                  <div className="hero-card-info">
-                    <div className="hero-card-name-row">
-                      <span className="hero-card-name">{HERO_DATA.doctorName}</span>
-                      <span className="hero-verified-dot" aria-label="Verified Specialist">
-                        <Check size={11} strokeWidth={3.2} />
-                      </span>
-                    </div>
-                    <div className="hero-card-role">{HERO_DATA.doctorTitle}</div>
-                  </div>
-                </motion.div>
-
-                {/* Blue Experience Badge */}
-                <div className="hero-exp-pill">
-                  <Award size={15} strokeWidth={2.3} />
-                  <span>{HERO_DATA.doctorBadge}</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* RIGHT: Dr. Preeti Kadu Circular Portrait + Floating Badges */}
+          <DoctorPortrait />
         </div>
 
-        {/* Single Wide Statistics Container */}
-        <div ref={statsRef} className="stats-bar-wrap hero-reveal">
-          <div className="stats-glass-bar">
-            {CLINIC_STATS.map((stat) => (
-              <div key={stat.id} className="stat-item">
-                <div className="stat-icon-wrap">
-                  <img src={stat.icon} alt="" className="stat-icon-img" />
-                </div>
-                <div className="stat-text">
-                  <div className="stat-value-row">
-                    <AnimatedCounter
-                      target={stat.target}
-                      suffix={stat.suffix}
-                      decimals={stat.decimals}
-                      formatLocale={stat.formatLocale}
-                      active={statsInView}
-                    />
-                    {stat.hasStar && (
-                      <span className="stat-stars-inline" aria-label="5 stars">
-                        ★★★★★
-                      </span>
-                    )}
-                  </div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Quick Treatment Preview Cards (as in Hero Reference) */}
-        <div className="hero-quick-strip hero-reveal">
-          {HERO_QUICK_SERVICES.map((svc) => (
-            <button
-              key={svc.id}
-              type="button"
-              className="hero-quick-card"
-              onClick={() =>
-                onSelectQuickService
-                  ? onSelectQuickService(svc.id)
-                  : handleViewTreatments()
-              }
-            >
-              <div className="hero-quick-thumb-wrap">
-                <img src={svc.image} alt={svc.title} className="hero-quick-thumb" />
-              </div>
-              <div className="hero-quick-meta">
-                <span className="hero-quick-icon">
-                  <img src={svc.icon} alt="" />
-                </span>
-                <div className="hero-quick-text">
-                  <span className="hero-quick-title">{svc.title}</span>
-                  <span className="hero-quick-line2">{svc.line2}</span>
-                  {svc.subtitle && (
-                    <span className="hero-quick-sub">{svc.subtitle}</span>
-                  )}
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
+        {/* BOTTOM: Single-Screen Transparent Blue Glass Statistics Panel */}
+        <StatisticsPanel />
       </div>
 
-      {/* Curved Red & Royal Blue Wave at Bottom of Hero */}
-      <div className="hero-wave-bottom" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path
-            d="M0,45 C320,105 680,-10 1080,68 C1260,102 1370,65 1440,28 L1440,120 L0,120 Z"
-            fill="url(#heroRedWave)"
-            opacity="0.92"
-          />
-          <path
-            d="M0,62 C360,118 760,12 1140,78 C1290,104 1385,78 1440,52 L1440,120 L0,120 Z"
-            fill="url(#heroBlueWave)"
-          />
-          <path
-            d="M0,96 C420,122 960,82 1440,102 L1440,120 L0,120 Z"
-            fill="#FAFCFF"
-          />
-          <defs>
-            <linearGradient id="heroRedWave" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0878D1" />
-              <stop offset="55%" stopColor="#D92525" />
-              <stop offset="100%" stopColor="#B01818" />
-            </linearGradient>
-            <linearGradient id="heroBlueWave" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#073B78" />
-              <stop offset="50%" stopColor="#0878D1" />
-              <stop offset="100%" stopColor="#073B78" />
-            </linearGradient>
-          </defs>
+      {/* Sweeping Red-White-Blue Decorative Corner Waves */}
+      <div className="hero-wave-left" aria-hidden="true">
+        <svg viewBox="0 0 380 140" preserveAspectRatio="none">
+          <path d="M0,18 C110,48 220,96 360,140 L0,140 Z" fill="#D92525" />
+          <path d="M0,44 C95,68 190,104 300,140 L0,140 Z" fill="#FFFFFF" opacity="0.92" />
+          <path d="M0,66 C85,84 160,112 245,140 L0,140 Z" fill="#0878D1" />
+        </svg>
+      </div>
+
+      <div className="hero-wave-right" aria-hidden="true">
+        <svg viewBox="0 0 420 180" preserveAspectRatio="none">
+          <path d="M420,10 C300,60 180,120 20,180 L420,180 Z" fill="#D92525" opacity="0.92" />
+          <path d="M420,42 C310,84 200,132 70,180 L420,180 Z" fill="#FFFFFF" opacity="0.9" />
+          <path d="M420,76 C320,110 220,146 120,180 L420,180 Z" fill="#0878D1" />
         </svg>
       </div>
     </section>

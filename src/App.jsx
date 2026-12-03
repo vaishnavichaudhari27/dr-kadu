@@ -1,23 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles/dental.css';
 
-import Header from './components/Header';
+import TopContactBar from './components/TopContactBar';
+import MainNavbar from './components/MainNavbar';
 import HeroSection from './components/HeroSection';
-import TreatmentsSection from './components/TreatmentsSection';
-import DoctorProfileSection from './components/DoctorProfileSection';
-import TestimonialsSection from './components/TestimonialsSection';
-import Footer from './components/Footer';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
-import { HOME_TREATMENTS } from './data/clinicData';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const rootRef = useRef(null);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeTab, setActiveTab] = useState('hero');
   const [modalState, setModalState] = useState(null);
 
   useEffect(() => {
@@ -25,123 +18,111 @@ export default function App() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.hero-reveal', {
-        y: 26,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.1,
-        ease: 'power3.out',
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.from('.hero-contact-anim', { y: -18, opacity: 0, duration: 0.45 })
+        .from('.hero-nav-anim', { y: -14, opacity: 0, duration: 0.45 }, '-=0.25')
+        .from('.hero-eyebrow', { y: 16, opacity: 0, duration: 0.45 }, '-=0.2')
+        .from('.hero-title-line', { y: 26, opacity: 0, duration: 0.55, stagger: 0.1 }, '-=0.25')
+        .from('.hero-sub-anim', { y: 18, opacity: 0, duration: 0.45 }, '-=0.28')
+        .from('.hero-feature-item', { y: 16, opacity: 0, duration: 0.4, stagger: 0.08 }, '-=0.24')
+        .from('.hero-cta-anim', { y: 16, opacity: 0, duration: 0.45 }, '-=0.22')
+        .from('.hero-tooth-anim', { scale: 0.88, opacity: 0, duration: 0.65 }, '-=0.55')
+        .from('.hero-portrait-anim', { scale: 0.9, opacity: 0, duration: 0.65 }, '-=0.55')
+        .from('.hero-card-anim', { x: 24, opacity: 0, duration: 0.5 }, '-=0.35')
+        .from('.hero-stats-anim', { y: 26, opacity: 0, duration: 0.55 }, '-=0.3');
+
+      // Continuous subtle animations
+      gsap.to('.hero-3d-tooth-img', {
+        y: -10,
+        duration: 3.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
       });
 
-      gsap.to('.hero-orb-1', {
-        y: 24,
-        x: -16,
+      gsap.to('.orbit-blue', {
+        rotation: 360,
+        duration: 24,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      gsap.to('.orbit-red', {
+        rotation: -360,
+        duration: 30,
+        repeat: -1,
+        ease: 'none',
+      });
+
+      gsap.to('.hero-glow-circle', {
+        scale: 1.022,
+        duration: 3.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+
+      gsap.to('.hero-bg-photo', {
+        scale: 1.06,
+        xPercent: -1.2,
+        duration: 18,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+
+      gsap.to('.streak-1', {
+        x: 60,
+        opacity: 0.55,
         duration: 6,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
       });
 
-      gsap.to('.hero-orb-2', {
-        y: -22,
-        x: 18,
-        duration: 7.2,
+      gsap.to('.streak-2', {
+        x: -50,
+        opacity: 0.45,
+        duration: 7.5,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-      });
-
-      gsap.to('.hero-parallax', {
-        y: -26,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-section',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
-      });
-
-      gsap.utils.toArray('.reveal-up').forEach((el) => {
-        gsap.from(el, {
-          y: 28,
-          opacity: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray('.stagger-grid').forEach((grid) => {
-        const cards = grid.querySelectorAll('.stagger-card');
-        if (!cards.length) return;
-        gsap.from(cards, {
-          y: 30,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 86%',
-            once: true,
-          },
-        });
       });
     }, rootRef);
 
     return () => ctx.revert();
   }, []);
 
-  const handleSelectNav = (item) => {
-    setActiveSection(item.id);
-    const targetId = item.href.replace('#', '');
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const handleSelectTab = (item) => {
+    setActiveTab(item.id);
+    if (item.id === 'treatments' || item.id === 'gallery') {
+      setModalState({ type: 'all-treatments' });
+    } else if (item.id === 'doctor') {
+      setModalState({ type: 'doctor' });
+    } else if (item.id === 'blog' || item.id === 'news' || item.id === 'events' || item.id === 'testimonials') {
+      setModalState({ type: 'appointment' });
     }
   };
 
   return (
     <div ref={rootRef} className="dental-page">
-      <Header
-        activeSection={activeSection}
-        onSelectNav={handleSelectNav}
-        onOpenTreatments={() => setModalState({ type: 'all-treatments' })}
-      />
+      <header className="site-header">
+        <TopContactBar />
+        <MainNavbar
+          activeTab={activeTab}
+          onSelectTab={handleSelectTab}
+          onOpenTreatments={() => setModalState({ type: 'all-treatments' })}
+          onBookAppointment={() => setModalState({ type: 'appointment' })}
+        />
+      </header>
 
       <main>
         <HeroSection
           onBookAppointment={() => setModalState({ type: 'appointment' })}
-          onSelectQuickService={(id) => {
-            const found = HOME_TREATMENTS.find((t) => t.id === id);
-            if (found) {
-              setModalState({ type: 'treatment', treatment: found });
-            } else {
-              setModalState({ type: 'all-treatments' });
-            }
-          }}
+          onViewTreatments={() => setModalState({ type: 'all-treatments' })}
         />
-
-        <TreatmentsSection
-          onSelectTreatment={(treatment) =>
-            setModalState({ type: 'treatment', treatment })
-          }
-          onViewAll={() => setModalState({ type: 'all-treatments' })}
-        />
-
-        <DoctorProfileSection
-          onReadMore={() => setModalState({ type: 'doctor' })}
-        />
-
-        <TestimonialsSection />
       </main>
-
-      <Footer onSelectNav={handleSelectNav} />
 
       <WhatsAppFloatingButton />
 
