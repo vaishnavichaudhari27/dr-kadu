@@ -192,12 +192,13 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Right Column: Rounded Royal Blue 3D Tooth Card */}
+          {/* Right Column: Seamlessly Blended 3D Tooth */}
           <div className="tm-right-col tm-card-anim">
-            <div className="tm-3d-card-frame">
+            <div className="tm-3d-tooth-wrap">
+              <div className="tm-tooth-glow" aria-hidden="true" />
               <img
-                src="/dental-assets/tooth-braces-3d-hero.jpg"
-                alt="3D Orthodontic Braces Tooth"
+                src="/dental-assets/services-tooth-orbit.jpg"
+                alt="3D Orthodontic Tooth Visualization"
                 loading="lazy"
                 className="tm-3d-tooth-img"
               />
