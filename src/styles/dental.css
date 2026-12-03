@@ -381,22 +381,22 @@
   height: 104%;
   background-image: url('/dental-assets/hero-clinic-interior.png');
   background-size: cover;
-  background-position: center;
+  background-position: 62% center;
   background-repeat: no-repeat;
-  filter: saturate(1.12);
+  filter: saturate(1.16) contrast(1.06) brightness(1.04);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 52% 48%, rgba(8, 120, 209, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 52% 46%, rgba(8, 120, 209, 0.14) 0%, transparent 48%),
     linear-gradient(
       95deg,
-      rgba(6, 27, 59, 0.96) 0%,
-      rgba(7, 59, 120, 0.88) 36%,
-      rgba(8, 120, 209, 0.44) 64%,
-      rgba(6, 27, 59, 0.62) 100%
+      rgba(6, 27, 59, 0.94) 0%,
+      rgba(7, 59, 120, 0.72) 33%,
+      rgba(8, 120, 209, 0.16) 62%,
+      rgba(6, 27, 59, 0.28) 100%
     );
 }
 
@@ -445,15 +445,15 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 20px;
 }
 
-/* 3-Column Hero Grid: Left (~34%), Center (~32%), Right (~34%) */
+/* 3-Column Hero Grid: Balanced Left, Center Tooth, Right Doctor */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.98fr 0.97fr;
+  grid-template-columns: 1.02fr 0.96fr 1.02fr;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 /* LEFT COLUMN */
@@ -484,10 +484,10 @@
 
 .hero-title {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(32px, 3.6vw, 48px);
+  font-size: clamp(28px, 3vw, 41px);
   font-weight: 800;
   font-style: italic;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: #ffffff;
   margin-bottom: 12px;
@@ -495,12 +495,13 @@
 
 .hero-title-line {
   display: block;
+  white-space: nowrap;
 }
 
 .hero-dentistry-pill {
   display: inline-block;
-  padding: 2px 14px 4px;
-  border-radius: 10px;
+  padding: 1px 13px 3px;
+  border-radius: 9px;
   background: linear-gradient(135deg, #ef3a3a 0%, #d92525 65%, #b01818 100%);
   color: #ffffff;
   box-shadow: 0 8px 22px rgba(217, 37, 37, 0.44);
@@ -617,22 +618,22 @@
   justify-content: center;
 }
 
-/* CENTER COLUMN: 3D Braces Tooth */
+/* CENTER COLUMN: 3D Braces Tooth (Seamless Natural Integration) */
 .hero-center-tooth {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 310px;
+  min-height: 330px;
 }
 
 .tooth-radial-glow {
   position: absolute;
-  width: 310px;
-  height: 310px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(8, 120, 209, 0.46) 0%, rgba(217, 37, 37, 0.16) 46%, transparent 72%);
-  filter: blur(22px);
+  background: radial-gradient(circle, rgba(8, 120, 209, 0.4) 0%, rgba(217, 37, 37, 0.14) 48%, transparent 72%);
+  filter: blur(26px);
   z-index: 0;
 }
 
@@ -644,32 +645,32 @@
 }
 
 .orbit-blue {
-  width: 320px;
-  height: 150px;
-  border: 1.5px solid rgba(108, 184, 255, 0.5);
+  width: 330px;
+  height: 145px;
+  border: 1.5px solid rgba(108, 184, 255, 0.45);
   transform: rotate(-16deg);
 }
 
 .orbit-red {
-  width: 300px;
-  height: 130px;
-  border: 1.5px solid rgba(239, 58, 58, 0.45);
+  width: 305px;
+  height: 125px;
+  border: 1.5px solid rgba(239, 58, 58, 0.4);
   transform: rotate(18deg);
 }
 
 .hero-3d-tooth-img {
   position: relative;
   z-index: 2;
-  width: min(100%, 355px);
-  max-height: 330px;
+  width: min(100%, 385px);
+  max-height: 340px;
   object-fit: contain;
-  border-radius: 26px;
-  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 66%, transparent 100%);
-  filter: drop-shadow(0 18px 34px rgba(8, 120, 209, 0.45));
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 82%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 82%);
+  filter: contrast(1.06) drop-shadow(0 18px 34px rgba(8, 120, 209, 0.4));
 }
 
-/* RIGHT COLUMN: Dr. Preeti Kadu Portrait + Signature + Card + Experience Pill */
+/* RIGHT COLUMN: Larger & Sharper Dr. Preeti Kadu Portrait + Signature */
 .hero-right {
   position: relative;
   display: flex;
@@ -679,15 +680,15 @@
 
 .hero-portal-wrap {
   position: relative;
-  width: 315px;
+  width: 348px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .hero-glow-circle {
-  width: 286px;
-  height: 286px;
+  width: 326px;
+  height: 326px;
   border-radius: 50%;
   padding: 5px;
   background: linear-gradient(135deg, #d92525 0%, #ef3a3a 28%, #0878d1 68%, #6cb8ff 100%);
@@ -710,16 +711,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 15%;
+  filter: contrast(1.04) brightness(1.03);
 }
 
 /* Decorative Handwritten Signature */
 .hero-signature-wrap {
   position: absolute;
-  left: -82px;
-  bottom: 14px;
+  left: -102px;
+  bottom: 24px;
   z-index: 4;
-  transform: rotate(-11deg);
+  transform: rotate(-10deg);
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -839,19 +841,20 @@
 
 .stats-glass-bar {
   width: min(84%, 1020px);
-  min-height: 84px;
+  min-height: 86px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  background: linear-gradient(90deg, rgba(7, 59, 120, 0.72) 0%, rgba(8, 120, 209, 0.56) 50%, rgba(7, 59, 120, 0.72) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(140, 201, 255, 0.45);
-  border-radius: 20px;
-  padding: 12px 18px;
+  background: linear-gradient(135deg, rgba(6, 32, 74, 0.78) 0%, rgba(8, 102, 184, 0.54) 50%, rgba(6, 32, 74, 0.78) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(140, 201, 255, 0.5);
+  border-radius: 22px;
+  padding: 13px 22px;
   box-shadow:
-    0 16px 38px rgba(4, 22, 52, 0.55),
-    0 0 26px rgba(8, 120, 209, 0.3);
+    0 18px 42px rgba(4, 22, 52, 0.58),
+    0 0 28px rgba(8, 120, 209, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .stat-item {
@@ -860,7 +863,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 4px 14px;
+  padding: 4px 16px;
 }
 
 .stat-item:not(:last-child)::after {
@@ -870,15 +873,16 @@
   top: 14%;
   height: 72%;
   width: 1px;
-  background: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.34), transparent);
 }
 
 .stat-icon-wrap {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgba(6, 27, 59, 0.58);
-  border: 1px solid rgba(140, 201, 255, 0.45);
+  background: radial-gradient(circle at 30% 30%, rgba(8, 120, 209, 0.45), rgba(6, 27, 59, 0.75));
+  border: 1.5px solid rgba(140, 201, 255, 0.55);
+  box-shadow: 0 6px 16px rgba(4, 22, 52, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.14);
   color: #ffffff;
   display: flex;
   align-items: center;
