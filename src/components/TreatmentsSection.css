@@ -38,10 +38,10 @@
 /* Top-Left Animated Floating 3D Tooth */
 .ts-floating-tooth-wrap {
   position: absolute;
-  top: 10px;
+  top: 8px;
   left: 3.5%;
-  width: 158px;
-  height: 158px;
+  width: 210px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,25 +49,14 @@
   pointer-events: none;
 }
 
-.ts-tooth-orbit {
-  position: absolute;
-  width: 148px;
-  height: 76px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(8, 120, 209, 0.45);
-  box-shadow: 0 0 18px rgba(8, 120, 209, 0.25), inset 0 0 10px rgba(217, 37, 37, 0.22);
-  transform: rotate(-16deg);
-}
-
 .ts-floating-tooth-img {
   position: relative;
   z-index: 2;
-  width: 126px;
-  height: 126px;
+  width: 195px;
+  height: auto;
   object-fit: contain;
-  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 94%);
-  mask-image: radial-gradient(circle, #000 58%, transparent 94%);
-  filter: drop-shadow(0 12px 24px rgba(8, 120, 209, 0.32));
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) drop-shadow(0 10px 20px rgba(8, 120, 209, 0.22));
 }
 
 .ts-container {

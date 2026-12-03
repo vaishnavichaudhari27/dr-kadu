@@ -206,7 +206,7 @@ export default function TreatmentsSection({ onSelectTreatment, onViewAll }) {
         },
       });
 
-      // Continuous movable floating & orbital motion for top-left 3D tooth
+      // Continuous movable floating motion for top-left 3D tooth
       gsap.to('.ts-floating-tooth-img', {
         y: -12,
         rotation: 2.5,
@@ -214,13 +214,6 @@ export default function TreatmentsSection({ onSelectTreatment, onViewAll }) {
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-      });
-
-      gsap.to('.ts-tooth-orbit', {
-        rotation: 360,
-        duration: 18,
-        repeat: -1,
-        ease: 'none',
       });
     }, sectionRef);
 
@@ -251,9 +244,8 @@ export default function TreatmentsSection({ onSelectTreatment, onViewAll }) {
 
       {/* Top-Left Animated Floating 3D Tooth */}
       <div className="ts-floating-tooth-wrap" aria-hidden="true">
-        <div className="ts-tooth-orbit" />
         <img
-          src="/dental-assets/tooth-cyan-glow-3d.png"
+          src="/dental-assets/services-tooth-orbit.jpg"
           alt=""
           className="ts-floating-tooth-img"
         />
