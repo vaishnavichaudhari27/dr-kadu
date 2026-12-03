@@ -718,10 +718,10 @@
 /* Decorative Handwritten Signature */
 .hero-signature-wrap {
   position: absolute;
-  left: -102px;
-  bottom: 24px;
-  z-index: 4;
-  transform: rotate(-10deg);
+  left: -118px;
+  bottom: 4px;
+  z-index: 6;
+  transform: rotate(-14deg);
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -730,16 +730,18 @@
 
 .hero-signature {
   font-family: 'Dancing Script', cursive;
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(6, 27, 59, 0.9);
+  text-shadow: 0 2px 12px rgba(6, 27, 59, 0.95);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .hero-signature-line {
-  width: 120px;
-  height: 10px;
+  width: 112px;
+  height: 9px;
+  margin-top: 2px;
 }
 
 .doctor-badge-stack {
