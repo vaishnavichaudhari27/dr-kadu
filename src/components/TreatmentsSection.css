@@ -55,8 +55,6 @@
   height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(circle, #000 48%, transparent 82%);
-  mask-image: radial-gradient(circle, #000 48%, transparent 82%);
   filter: blur(0.4px);
 }
 
