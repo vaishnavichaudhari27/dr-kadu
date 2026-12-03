@@ -6,6 +6,7 @@ import TopContactBar from './components/TopContactBar';
 import MainNavbar from './components/MainNavbar';
 import HeroSection from './components/HeroSection';
 import TreatmentsSection from './components/TreatmentsSection';
+import DoctorProfileSection from './components/DoctorProfileSection';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 
@@ -108,10 +109,11 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (item.id === 'treatments') {
       scrollToTreatments();
+    } else if (item.id === 'doctor') {
+      const docEl = document.getElementById('doctor');
+      if (docEl) docEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else if (item.id === 'gallery') {
       setModalState({ type: 'all-treatments' });
-    } else if (item.id === 'doctor') {
-      setModalState({ type: 'doctor' });
     } else if (item.id === 'blog' || item.id === 'news' || item.id === 'events' || item.id === 'testimonials') {
       setModalState({ type: 'appointment' });
     }
@@ -140,6 +142,10 @@ export default function App() {
             setModalState({ type: 'treatment', treatment })
           }
           onViewAll={() => setModalState({ type: 'all-treatments' })}
+        />
+
+        <DoctorProfileSection
+          onReadMore={() => setModalState({ type: 'doctor' })}
         />
       </main>
 
