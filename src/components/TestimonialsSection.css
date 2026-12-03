@@ -1,25 +1,30 @@
 /* ==========================================================================
-   TESTIMONIALS SECTION — ICE BLUE, WHITE, KD NAVY & RED
+   TESTIMONIALS SECTION — TWO-COLUMN ICE-BLUE & WHITE + WAVE INTO FOOTER
    ========================================================================== */
 
 .tm-section {
   position: relative;
   background: linear-gradient(180deg, #eaf5ff 0%, #f5f9ff 52%, #ffffff 100%);
-  padding: 62px 0 108px;
+  padding: 58px 0 104px;
   overflow: hidden;
   isolation: isolate;
 }
 
 .tm-bg-blend {
   position: absolute;
-  inset: 0;
-  background-image: url('/dental-assets/hero-clinic-interior.png');
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 300px;
+  background-image: url('/dental-assets/doctor-clinic-interior.png');
   background-size: cover;
   background-position: center;
-  opacity: 0.08;
+  opacity: 0.36;
   z-index: -2;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 1) 100%),
+    linear-gradient(180deg, #000 50%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 1) 100%);
   pointer-events: none;
 }
 
@@ -27,83 +32,58 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle at 50% 42%, rgba(8, 120, 209, 0.09) 0%, transparent 64%);
+  background: radial-gradient(circle at 28% 45%, rgba(8, 120, 209, 0.08) 0%, transparent 60%);
   pointer-events: none;
-}
-
-.tm-bg-quote-left,
-.tm-bg-quote-right {
-  position: absolute;
-  font-family: Georgia, serif;
-  font-size: 210px;
-  line-height: 1;
-  color: rgba(8, 120, 209, 0.06);
-  pointer-events: none;
-  z-index: 0;
-  user-select: none;
-}
-
-.tm-bg-quote-left {
-  top: 24px;
-  left: 6%;
-}
-
-.tm-bg-quote-right {
-  bottom: 64px;
-  right: 7%;
 }
 
 .tm-container {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1340px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
-/* Header */
+/* Left-Aligned Header */
 .tm-header {
-  text-align: center;
-  margin-bottom: 34px;
+  text-align: left;
+  margin-bottom: 24px;
+  padding-left: 56px;
 }
 
 .tm-eyebrow-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 10px;
+  gap: 14px;
+  margin-bottom: 8px;
 }
 
 .tm-red-line {
-  width: 90px;
+  width: 62px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #d92525);
-}
-
-.tm-red-line.is-right {
-  background: linear-gradient(90deg, #d92525, transparent);
+  background: #d92525;
 }
 
 .tm-pill-badge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 20px;
+  gap: 7px;
+  padding: 5px 18px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffffff;
   background: linear-gradient(90deg, #073b78 0%, #0878d1 100%);
-  box-shadow: 0 6px 16px rgba(7, 59, 120, 0.22);
+  box-shadow: 0 5px 14px rgba(7, 59, 120, 0.22);
 }
 
 .tm-title {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(30px, 3.4vw, 44px);
+  font-size: clamp(30px, 3.3vw, 44px);
   font-weight: 800;
   font-style: italic;
   color: #073b78;
@@ -120,33 +100,42 @@
 .tm-title-curve {
   position: absolute;
   left: 0;
-  bottom: -10px;
+  bottom: -9px;
   width: 100%;
   height: 14px;
   pointer-events: none;
 }
 
-/* Centered Slider */
+/* Two-Column Grid */
+.tm-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.tm-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
 .tm-slider-wrap {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  max-width: 920px;
-  margin: 0 auto;
+  gap: 16px;
 }
 
 .tm-arrow-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  color: #0878d1;
-  border: 1.5px solid rgba(8, 120, 209, 0.3);
-  box-shadow: 0 8px 20px rgba(7, 59, 120, 0.1);
+  color: #073b78;
+  border: 1px solid rgba(8, 120, 209, 0.25);
+  box-shadow: 0 6px 16px rgba(7, 59, 120, 0.1);
   flex-shrink: 0;
   transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
@@ -160,12 +149,12 @@
 .tm-glass-card {
   position: relative;
   flex: 1;
-  min-height: 196px;
-  background: rgba(255, 255, 255, 0.94);
+  min-height: 200px;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 24px;
-  padding: 28px 34px;
+  padding: 26px 32px;
   border: 1.5px solid rgba(8, 120, 209, 0.22);
   box-shadow: 0 18px 40px rgba(7, 59, 120, 0.1);
   overflow: hidden;
@@ -176,7 +165,7 @@
   position: absolute;
   right: -12px;
   bottom: -12px;
-  width: 90px;
+  width: 92px;
   height: 42px;
   border-top-left-radius: 55px;
   background: linear-gradient(135deg, transparent 30%, #d92525 100%);
@@ -186,7 +175,7 @@
 .tm-card-inner {
   display: flex;
   align-items: stretch;
-  gap: 22px;
+  gap: 20px;
 }
 
 .tm-quote-col {
@@ -198,7 +187,7 @@
 
 .tm-quote-mark {
   font-family: Georgia, serif;
-  font-size: 68px;
+  font-size: 66px;
   line-height: 0.7;
   font-weight: 700;
   color: #d92525;
@@ -206,8 +195,8 @@
 }
 
 .tm-quote-divider {
-  width: 2.5px;
-  height: 95px;
+  width: 2px;
+  height: 98px;
   border-radius: 2px;
   background: linear-gradient(180deg, transparent, #d92525, transparent);
 }
@@ -220,12 +209,12 @@
 }
 
 .tm-quote-text {
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 500;
   font-style: italic;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #073b78;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .tm-author-row {
@@ -236,8 +225,8 @@
 }
 
 .tm-avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: linear-gradient(135deg, #1990f0 0%, #073b78 100%);
   color: #ffffff;
@@ -254,6 +243,12 @@
   color: #073b78;
 }
 
+.tm-author-sep {
+  width: 1.5px;
+  height: 16px;
+  background: rgba(7, 59, 120, 0.25);
+}
+
 .tm-stars {
   display: inline-flex;
   align-items: center;
@@ -266,14 +261,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .tm-dot {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: rgba(8, 120, 209, 0.26);
+  background: rgba(8, 120, 209, 0.35);
   transition: width 0.28s ease, background 0.28s ease;
 }
 
@@ -282,7 +277,35 @@
   background: #d92525;
 }
 
-/* Bottom Layered Red-White-Blue Waves */
+/* Right Column: Rounded Royal Blue 3D Tooth Card */
+.tm-right-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm-3d-card-frame {
+  position: relative;
+  width: min(100%, 355px);
+  height: 235px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #062858 0%, #0878d1 55%, #073b78 100%);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 20px 44px rgba(7, 59, 120, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tm-3d-tooth-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Bottom Wave Transition into Footer */
 .tm-wave-bottom {
   position: absolute;
   left: 0;
@@ -295,11 +318,25 @@
 
 .tm-wave-bottom svg {
   width: 100%;
-  height: 82px;
+  height: 88px;
   display: block;
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .tm-header {
+    padding-left: 0;
+    text-align: center;
+  }
+  .tm-eyebrow-row {
+    justify-content: center;
+  }
+  .tm-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 @media (max-width: 768px) {
   .tm-container {
     padding: 0 16px;
@@ -308,7 +345,7 @@
     gap: 10px;
   }
   .tm-glass-card {
-    padding: 22px 20px;
+    padding: 20px 18px;
   }
   .tm-card-inner {
     flex-direction: column;
@@ -318,12 +355,9 @@
     width: 64px;
     height: 2px;
   }
-  .tm-quote-col {
-    gap: 12px;
-  }
   .tm-arrow-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
   .tm-red-line {
     display: none;

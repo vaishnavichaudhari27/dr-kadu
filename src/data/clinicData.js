@@ -273,6 +273,13 @@ export const DOCTOR_PROFILE = {
 
 export const PATIENT_TESTIMONIALS = [
   {
+    id: 2,
+    name: "Sarika Waghchaure",
+    rating: 5,
+    quote:
+      "It was a great experience to be treated by Dr. Kadu! She has wide experience in dental diagnosis and being a perfectionist does not rush to treat unless proper diagnosis is done. Her procedures are engaging and virtually pain free. The ambience of the clinic is sophisticated and very neat.",
+  },
+  {
     id: 4,
     name: "Shanu Thakur",
     rating: 5,
@@ -285,13 +292,6 @@ export const PATIENT_TESTIMONIALS = [
     rating: 5,
     quote:
       "The BEST dentist in Pune. Experienced and professional. Very calm and friendly doctor. 5-Star Experience. Affordable, worth every penny.",
-  },
-  {
-    id: 2,
-    name: "Sarika Waghchaure",
-    rating: 5,
-    quote:
-      "It was a great experience to be treated by Dr. Kadu! She has wide experience in dental diagnosis and being a perfectionist does not rush to treat unless proper diagnosis is done. Her procedures are engaging and virtually pain free. The ambience of the clinic is sophisticated and very neat.",
   },
   {
     id: 3,

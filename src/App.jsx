@@ -8,6 +8,7 @@ import HeroSection from './components/HeroSection';
 import TreatmentsSection from './components/TreatmentsSection';
 import DoctorProfileSection from './components/DoctorProfileSection';
 import TestimonialsSection from './components/TestimonialsSection';
+import Footer from './components/Footer';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 
@@ -154,6 +155,8 @@ export default function App() {
 
         <TestimonialsSection />
       </main>
+
+      <Footer />
 
       <WhatsAppFloatingButton />
 

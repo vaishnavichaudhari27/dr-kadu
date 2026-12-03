@@ -1,0 +1,158 @@
+/* ==========================================================================
+   CONTACT FOOTER — DEEP NAVY BLUE (NO NAVBAR)
+   ========================================================================== */
+
+.cf-footer {
+  background: linear-gradient(180deg, #073b78 0%, #04224a 100%);
+  color: rgba(255, 255, 255, 0.94);
+  padding-top: 24px;
+}
+
+.cf-container {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.cf-main-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.95fr 1.4fr auto;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.cf-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-logo-badge {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 6px 9px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+}
+
+.cf-logo-badge img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.cf-brand-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.cf-info-col {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+  line-height: 1.48;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: 18px;
+}
+
+.cf-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef3a3a 0%, #d92525 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(217, 37, 37, 0.38);
+}
+
+.cf-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cf-info-stack a:hover {
+  color: #8cc9ff;
+}
+
+.cf-address-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cf-socials {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cf-social-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.cf-social-circle:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 4px 14px rgba(8, 120, 209, 0.5);
+}
+
+.cf-fb { background: #1877f2; }
+.cf-in { background: #0a66c2; }
+.cf-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+.cf-yt { background: #ff0000; }
+
+.cf-glow-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(25, 144, 240, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 14px rgba(25, 144, 240, 0.65);
+}
+
+.cf-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0 18px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+
+@media (max-width: 1120px) {
+  .cf-main-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cf-info-col {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-container {
+    padding: 0 16px;
+  }
+  .cf-main-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
