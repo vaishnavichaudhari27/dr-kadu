@@ -87,7 +87,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                 <div style={{ padding: '28px 0', textAlign: 'center' }}>
                   <CheckCircle2
                     size={48}
-                    color="#006B68"
+                    color="#0878D1"
                     style={{ margin: '0 auto 12px' }}
                   />
                   <h4 style={{ fontSize: 19, fontWeight: 700, marginBottom: 6 }}>
@@ -176,10 +176,10 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                     }}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                      <Phone size={13} color="#006B68" /> {CLINIC_INFO.phonePrimary}
+                      <Phone size={13} color="#0878D1" /> {CLINIC_INFO.phonePrimary}
                     </span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                      <MapPin size={13} color="#006B68" /> Viman Nagar, Pune
+                      <MapPin size={13} color="#0878D1" /> Viman Nagar, Pune
                     </span>
                   </div>
                 </form>
@@ -281,7 +281,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                     height: 82,
                     borderRadius: '50%',
                     objectFit: 'cover',
-                    border: '3px solid #D6AD62',
+                    border: '3px solid #D92525',
                   }}
                 />
                 <div>
@@ -291,7 +291,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                   <h3 style={{ fontSize: 23, fontWeight: 800, lineHeight: 1.15 }}>
                     {DOCTOR_PROFILE.name}
                   </h3>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: '#006B68' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: '#0878D1' }}>
                     {DOCTOR_PROFILE.role}
                   </div>
                 </div>
@@ -332,7 +332,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                       marginBottom: 6,
                     }}
                   >
-                    <Sparkles size={14} color="#006B68" />
+                    <Sparkles size={14} color="#0878D1" />
                     <span>{h}</span>
                   </div>
                 ))}
@@ -379,7 +379,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                     {modalState.treatment.title}
                   </h3>
                   {modalState.treatment.subtitle && (
-                    <span style={{ fontSize: 13.5, fontWeight: 600, color: '#006B68' }}>
+                    <span style={{ fontSize: 13.5, fontWeight: 600, color: '#0878D1' }}>
                       {modalState.treatment.subtitle}
                     </span>
                   )}
@@ -433,7 +433,7 @@ export default function Modals({ modalState, onClose, onBookAppointment }) {
                       color: '#172D2C',
                     }}
                   >
-                    <CheckCircle2 size={15} color="#006B68" />
+                    <CheckCircle2 size={15} color="#0878D1" />
                     <span>{name}</span>
                   </div>
                 ))}

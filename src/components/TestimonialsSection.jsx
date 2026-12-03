@@ -4,8 +4,9 @@ import { ChevronLeft, ChevronRight, Star, User } from 'lucide-react';
 import { PATIENT_TESTIMONIALS } from '../data/clinicData';
 
 /**
- * Dark navy cinematic testimonial carousel showcasing genuine patient reviews
- * from punedentalcare.com alongside a floating 3D glowing orthodontic tooth.
+ * Light ice-blue & white testimonial carousel matching the reference layout,
+ * featuring verified patient reviews from punedentalcare.com, a glowing
+ * 3D orthodontic tooth visual, and a curved Red-Royal Blue wave transition.
  */
 export default function TestimonialsSection() {
   const [index, setIndex] = useState(0);
@@ -31,22 +32,33 @@ export default function TestimonialsSection() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <img
-        src="/dental-assets/blue-wave-bg.png"
-        alt=""
-        className="testimonials-wave-bg"
-        aria-hidden="true"
-      />
-
       <div className="dental-container">
+        <div className="reveal-up testimonial-header-block">
+          <div className="testimonial-eyebrow">TESTIMONIALS</div>
+          <h2 className="testimonial-heading">
+            What Patients Say{' '}
+            <span className="testimonial-heading-red">
+              About Us
+              <svg
+                viewBox="0 0 210 16"
+                fill="none"
+                className="testimonial-heading-curve"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 12C62 3 148 3 206 10"
+                  stroke="#D92525"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
         <div className="testimonials-grid">
           {/* Left: Carousel */}
           <div className="reveal-up">
-            <div className="testimonial-eyebrow">TESTIMONIALS</div>
-            <h2 className="testimonial-heading">
-              What Patients Say <span>About Us</span>
-            </h2>
-
             <div className="testimonial-carousel-row">
               <button
                 type="button"
@@ -84,7 +96,7 @@ export default function TestimonialsSection() {
                           aria-label={`${activeReview.rating} out of 5 stars`}
                         >
                           {Array.from({ length: activeReview.rating }).map((_, idx) => (
-                            <Star key={idx} size={15} fill="#D6AD62" stroke="#D6AD62" />
+                            <Star key={idx} size={15} fill="#F5B400" stroke="#F5B400" />
                           ))}
                         </span>
                       </div>
@@ -118,18 +130,38 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Right: Levitating 3D Glowing Tooth with Braces */}
+          {/* Right: Rounded Royal Blue Card with 3D Orthodontic Tooth */}
           <div className="testimonial-3d-col reveal-up">
-            <div className="tooth-3d-glow-halo" aria-hidden="true" />
-            <motion.img
-              src="/dental-assets/tooth-braces-3d.png"
-              alt="3D Orthodontic Braces Visualization"
-              className="tooth-3d-img float-3d-tooth"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-            />
+            <div className="tooth-3d-card-frame">
+              <div className="tooth-3d-glow-halo" aria-hidden="true" />
+              <motion.img
+                src="/dental-assets/tooth-braces-3d.png"
+                alt="3D Orthodontic Braces Visualization"
+                className="tooth-3d-img float-3d-tooth"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Curved Red-to-Royal-Blue-to-Navy Wave Divider into Footer */}
+      <div className="testimonials-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path
+            d="M0,25 C340,95 720,105 1120,42 C1280,18 1380,28 1440,42 L1440,120 L0,120 Z"
+            fill="#D92525"
+          />
+          <path
+            d="M0,45 C360,110 740,115 1140,58 C1290,36 1385,46 1440,58 L1440,120 L0,120 Z"
+            fill="#0878D1"
+          />
+          <path
+            d="M0,68 C380,118 780,118 1180,74 C1310,60 1390,66 1440,76 L1440,120 L0,120 Z"
+            fill="#073B78"
+          />
+        </svg>
       </div>
     </section>
   );

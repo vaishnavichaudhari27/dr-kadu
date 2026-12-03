@@ -23,8 +23,8 @@ export const CLINIC_INFO = {
   socials: {
     facebook: "https://www.facebook.com/drkadudental/",
     linkedin: "https://www.linkedin.com/in/dr-preeti-kadu-7a2859126/",
+    instagram: "https://www.instagram.com/kadudentalclinic/",
     youtube: "https://www.youtube.com/channel/UCn7PS3Hp89dNNLsirdP-wSA",
-    quora: "https://www.quora.com/profile/Dr-Preeti-Kadu/",
   },
   logo: "/dental-assets/kd-logo-original.jpg",
 };
@@ -32,10 +32,9 @@ export const CLINIC_INFO = {
 export const HERO_DATA = {
   eyebrow: "EXPERT DENTAL & ORTHODONTIC CARE",
   titleLine1: "Transforming",
-  titleLine2Before: "Smiles",
-  titleLine2Accent: "with",
-  titleLine3White: "Advanced",
-  titleLine3Cyan: "Dentistry",
+  titleLine2: "Smiles with",
+  titleLine3Before: "Advanced",
+  titleLine3Red: "Dentistry",
   subtitle:
     "Personalized, Safe and Advanced Dental Care for the Whole Family in Viman Nagar, Pune.",
   features: [
@@ -48,6 +47,49 @@ export const HERO_DATA = {
   doctorBadge: "16+ Years of Experience",
   doctorImage: "/dental-assets/dr-preeti-kadu-original.jpg",
 };
+
+export const HERO_QUICK_SERVICES = [
+  {
+    id: "orthodontic-treatment",
+    title: "Orthodontic",
+    line2: "Treatment",
+    subtitle: "(Braces & Aligners)",
+    image: "/dental-assets/treatment-orthodontic.png",
+    icon: "/dental-assets/icon-braces.png",
+  },
+  {
+    id: "dental-implants",
+    title: "Dental",
+    line2: "Implants",
+    subtitle: "",
+    image: "/dental-assets/treatment-implants.png",
+    icon: "/dental-assets/icon-implant.png",
+  },
+  {
+    id: "root-canal-treatment",
+    title: "Root Canal",
+    line2: "Treatment",
+    subtitle: "(RCT)",
+    image: "/dental-assets/treatment-rct.png",
+    icon: "/dental-assets/icon-tooth.png",
+  },
+  {
+    id: "clear-aligners",
+    title: "Clear",
+    line2: "Aligners",
+    subtitle: "",
+    image: "/dental-assets/clear-aligner-3d.png",
+    icon: "/dental-assets/icon-braces.png",
+  },
+  {
+    id: "cosmetic-dentistry",
+    title: "Cosmetic",
+    line2: "Dentistry",
+    subtitle: "(Smile Makeover)",
+    image: "/dental-assets/treatment-cosmetic.png",
+    icon: "/dental-assets/icon-tooth-sparkle.png",
+  },
+];
 
 export const CLINIC_STATS = [
   {
@@ -231,6 +273,13 @@ export const DOCTOR_PROFILE = {
 
 export const PATIENT_TESTIMONIALS = [
   {
+    id: 4,
+    name: "Shanu Thakur",
+    rating: 5,
+    quote:
+      "I am a person who is scared of treatments so much, but being treated by her was the best thing. It was a painless treatment even during my frenectomy surgery, with zero pain. They have all the latest machines for everything. Trust her and she will make your smile perfect.",
+  },
+  {
     id: 1,
     name: "Ratna Prabha Bhairagond",
     rating: 5,
@@ -250,13 +299,6 @@ export const PATIENT_TESTIMONIALS = [
     rating: 5,
     quote:
       "I had done my braces treatment and fixed retainer done at this clinic and I am very happy with the result I got from treatment. Dr. Kadu is the best dentist I have ever met.",
-  },
-  {
-    id: 4,
-    name: "Shanu Thakur",
-    rating: 5,
-    quote:
-      "I am a person who is scared of treatments so much, but being treated by her was the best thing. It was a painless treatment even during my frenectomy surgery, with zero pain. They have all the latest machines for everything. Trust her and she will make your smile perfect.",
   },
   {
     id: 5,

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
   Clock,
+  Home,
   Mail,
   Menu,
   Phone,
@@ -46,10 +47,12 @@ export default function Header({ activeSection, onSelectNav, onOpenTreatments })
               <Phone size={14} strokeWidth={2.2} />
               <span>{CLINIC_INFO.phonePrimary}</span>
             </a>
+            <span className="top-contact-sep" aria-hidden="true" />
             <a href={`mailto:${CLINIC_INFO.emailHeader}`} className="top-contact-item">
               <Mail size={14} strokeWidth={2.2} />
               <span>{CLINIC_INFO.emailHeader}</span>
             </a>
+            <span className="top-contact-sep" aria-hidden="true" />
             <span className="top-contact-item">
               <Clock size={14} strokeWidth={2.2} />
               <span>{CLINIC_INFO.timings}</span>
@@ -76,13 +79,17 @@ export default function Header({ activeSection, onSelectNav, onOpenTreatments })
               in
             </a>
             <a
-              href={CLINIC_INFO.socials.quora}
+              href={CLINIC_INFO.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="social-circle social-ig"
-              aria-label="Quora Profile"
+              aria-label="Instagram"
             >
-              Q
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
             </a>
             <a
               href={CLINIC_INFO.socials.youtube}
@@ -121,6 +128,8 @@ export default function Header({ activeSection, onSelectNav, onOpenTreatments })
               <span className="brand-subtitle">{CLINIC_INFO.shortNameLine2}</span>
             </span>
           </a>
+
+          <span className="brand-nav-divider" aria-hidden="true" />
 
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => {
@@ -168,7 +177,7 @@ export default function Header({ activeSection, onSelectNav, onOpenTreatments })
                           <button
                             type="button"
                             className="dropdown-item-btn"
-                            style={{ color: '#006B68', borderTop: '1px solid #E5F4EF', marginTop: 4 }}
+                            style={{ color: '#D92525', borderTop: '1px solid #E2EEFF', marginTop: 4 }}
                             onClick={() => {
                               setDropdownOpen(false);
                               onOpenTreatments();
@@ -193,7 +202,8 @@ export default function Header({ activeSection, onSelectNav, onOpenTreatments })
                       handleNavClick(item);
                     }}
                   >
-                    {item.label}
+                    {item.id === 'hero' && <Home size={14} strokeWidth={2.4} />}
+                    <span>{item.label}</span>
                   </a>
                 </li>
               );

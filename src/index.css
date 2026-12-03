@@ -1,21 +1,17 @@
 :root {
-  --deep-teal: #006B68;
-  --emerald: #008F83;
-  --dark-teal: #004D4A;
-  --gold: #D6AD62;
-  --soft-gold: #E8C98A;
-  --ivory: #FFFDF7;
-  --soft-mint: #E5F4EF;
-  --text-dark: #172D2C;
-  --text-muted: #466361;
-
-  /* Mapped legacy tokens for consistency */
-  --navy: var(--dark-teal);
-  --navy-deep: #003937;
-  --royal: var(--deep-teal);
-  --cyan: var(--gold);
-  --white: var(--ivory);
-  --soft-blue: var(--soft-mint);
+  --navy: #073B78;
+  --navy-deep: #04224A;
+  --royal: #0878D1;
+  --royal-bright: #1990F0;
+  --red: #D92525;
+  --red-bright: #EF3A3A;
+  --red-dark: #B01818;
+  --ice-blue: #EAF5FF;
+  --soft-bg: #F5F9FF;
+  --white: #FFFFFF;
+  --dark-text: #102B50;
+  --muted-text: #476282;
+  --gold-star: #F5B400;
 }
 
 *,
@@ -32,9 +28,9 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--dark-teal);
-  color: var(--text-dark);
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--white);
+  color: var(--dark-text);
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;

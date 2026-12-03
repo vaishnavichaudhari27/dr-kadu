@@ -11,6 +11,7 @@ import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
+import { HOME_TREATMENTS } from './data/clinicData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -116,6 +117,14 @@ export default function App() {
       <main>
         <HeroSection
           onBookAppointment={() => setModalState({ type: 'appointment' })}
+          onSelectQuickService={(id) => {
+            const found = HOME_TREATMENTS.find((t) => t.id === id);
+            if (found) {
+              setModalState({ type: 'treatment', treatment: found });
+            } else {
+              setModalState({ type: 'all-treatments' });
+            }
+          }}
         />
 
         <TreatmentsSection
