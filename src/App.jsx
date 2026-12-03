@@ -5,6 +5,7 @@ import './styles/dental.css';
 import TopContactBar from './components/TopContactBar';
 import MainNavbar from './components/MainNavbar';
 import HeroSection from './components/HeroSection';
+import TreatmentsSection from './components/TreatmentsSection';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 
@@ -94,9 +95,20 @@ export default function App() {
     return () => ctx.revert();
   }, []);
 
+  const scrollToTreatments = () => {
+    const target = document.getElementById('treatments');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleSelectTab = (item) => {
     setActiveTab(item.id);
-    if (item.id === 'treatments' || item.id === 'gallery') {
+    if (item.id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (item.id === 'treatments') {
+      scrollToTreatments();
+    } else if (item.id === 'gallery') {
       setModalState({ type: 'all-treatments' });
     } else if (item.id === 'doctor') {
       setModalState({ type: 'doctor' });
@@ -120,7 +132,14 @@ export default function App() {
       <main>
         <HeroSection
           onBookAppointment={() => setModalState({ type: 'appointment' })}
-          onViewTreatments={() => setModalState({ type: 'all-treatments' })}
+          onViewTreatments={scrollToTreatments}
+        />
+
+        <TreatmentsSection
+          onSelectTreatment={(treatment) =>
+            setModalState({ type: 'treatment', treatment })
+          }
+          onViewAll={() => setModalState({ type: 'all-treatments' })}
         />
       </main>
 
