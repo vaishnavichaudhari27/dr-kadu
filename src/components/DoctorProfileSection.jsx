@@ -111,7 +111,7 @@ export default function DoctorProfileSection({ onReadMore }) {
           {/* CENTER: Meet Our Doctor, Name, Badge, Bio, 3 Credentials, Read More */}
           <DoctorInfo onReadMore={onReadMore} />
 
-          {/* RIGHT: Glowing 3D Dental Tooth Visual */}
+          {/* RIGHT: Glowing 3D Dental Tooth Visual on Pedestal */}
           <div className="dp-right-col dp-tooth-anim">
             <div className="dp-tooth-glow" aria-hidden="true" />
             <img
@@ -120,31 +120,32 @@ export default function DoctorProfileSection({ onReadMore }) {
               loading="lazy"
               className="dp-3d-tooth-img"
             />
+            <div className="dp-tooth-pedestal" aria-hidden="true" />
           </div>
         </div>
       </div>
 
       {/* Flowing Layered Red-White-Blue Bottom SVG Waves */}
       <div className="dp-wave-bottom" aria-hidden="true">
-        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
           <path
-            d="M0,18 C160,65 340,95 620,86 C940,76 1220,38 1440,8 L1440,110 L0,110 Z"
+            d="M0,18 C145,58 290,96 520,104 C840,114 1180,68 1440,10 L1440,120 L0,120 Z"
             fill="#D92525"
           />
           <path
-            d="M0,36 C190,80 390,102 680,92 C980,82 1240,52 1440,26 L1440,110 L0,110 Z"
+            d="M0,36 C165,72 320,104 560,108 C880,114 1200,82 1440,28 L1440,120 L0,120 Z"
             fill="#FFFFFF"
-            opacity="0.94"
+            opacity="0.95"
           />
           <path
-            d="M0,52 C240,90 460,104 760,84 C1040,66 1260,64 1440,42 L1440,110 L0,110 Z"
+            d="M0,42 C130,36 250,58 390,94 C620,116 920,102 1190,72 C1310,58 1385,52 1440,46 L1440,120 L0,120 Z"
             fill="url(#dpBlueWave)"
           />
           <defs>
             <linearGradient id="dpBlueWave" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#061B3B" />
+              <stop offset="0%" stopColor="#073B78" />
               <stop offset="45%" stopColor="#0878D1" />
-              <stop offset="100%" stopColor="#073B78" />
+              <stop offset="100%" stopColor="#061B3B" />
             </linearGradient>
           </defs>
         </svg>

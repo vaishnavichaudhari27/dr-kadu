@@ -14,15 +14,15 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 48%;
+  width: 54%;
   height: 100%;
   background-image: url('/dental-assets/doctor-clinic-interior.png');
   background-size: cover;
   background-position: center;
-  opacity: 0.48;
+  opacity: 0.72;
   z-index: -2;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 42%, rgba(0, 0, 0, 1) 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 42%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 74%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 74%);
 }
 
 .dp-bg-overlay {
@@ -30,8 +30,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(circle at 18% 45%, rgba(8, 120, 209, 0.12) 0%, transparent 45%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 249, 255, 0.85) 56%, rgba(234, 245, 255, 0.25) 100%);
+    radial-gradient(circle at 18% 45%, rgba(8, 120, 209, 0.14) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 249, 255, 0.86) 52%, rgba(234, 245, 255, 0.14) 100%);
   pointer-events: none;
 }
 
@@ -90,8 +90,8 @@
 
 .dp-signature-wrap {
   position: relative;
-  z-index: 4;
-  margin-top: 8px;
+  z-index: 6;
+  margin-top: -24px;
   transform: rotate(-8deg);
   display: flex;
   flex-direction: column;
@@ -315,28 +315,43 @@
 .dp-right-col {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
 .dp-tooth-glow {
   position: absolute;
-  width: 240px;
-  height: 240px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(8, 120, 209, 0.25) 0%, rgba(217, 37, 37, 0.12) 55%, transparent 75%);
-  filter: blur(22px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(8, 120, 209, 0.24) 48%, transparent 74%);
+  filter: blur(18px);
   z-index: 0;
 }
 
 .dp-3d-tooth-img {
   position: relative;
-  z-index: 1;
-  width: min(100%, 265px);
+  z-index: 2;
+  width: min(100%, 275px);
   height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: contrast(1.05) drop-shadow(0 14px 26px rgba(8, 120, 209, 0.28));
+  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 56%, transparent 90%);
+  mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 56%, transparent 90%);
+  filter: contrast(1.06) drop-shadow(0 12px 24px rgba(8, 120, 209, 0.25));
+}
+
+.dp-tooth-pedestal {
+  position: relative;
+  z-index: 1;
+  width: 210px;
+  height: 26px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(8, 120, 209, 0.55) 60%, rgba(7, 59, 120, 0.25) 100%);
+  border: 2px solid rgba(108, 184, 255, 0.8);
+  box-shadow: 0 8px 24px rgba(8, 120, 209, 0.35);
 }
 
 /* Bottom Layered Red-White-Blue Waves */
