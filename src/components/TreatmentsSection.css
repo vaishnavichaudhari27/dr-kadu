@@ -191,7 +191,7 @@
 .ts-card-body {
   position: relative;
   flex: 1;
-  padding: 8px 12px 38px;
+  padding: 10px 14px 14px;
   display: flex;
   flex-direction: column;
 }
@@ -255,21 +255,26 @@
 
 .ts-card-desc {
   font-size: 12.5px;
-  line-height: 1.42;
+  line-height: 1.44;
   color: #476282;
+  margin-bottom: 10px;
+}
+
+.ts-card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
 }
 
 /* Red Circular Arrow Button */
 .ts-card-arrow-btn {
-  position: absolute;
-  right: 12px;
-  bottom: 11px;
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: linear-gradient(135deg, #ef3a3a 0%, #d92525 100%);
   color: #ffffff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(217, 37, 37, 0.28);
@@ -283,9 +288,11 @@
 
 /* Compact View All Button */
 .ts-cta-wrap {
+  position: relative;
+  z-index: 4;
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .ts-view-all-btn {

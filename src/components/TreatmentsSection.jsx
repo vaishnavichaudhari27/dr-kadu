@@ -160,11 +160,13 @@ function TreatmentCard({ item, onSelect }) {
 
         <span className="ts-card-red-line" aria-hidden="true" />
         <p className="ts-card-desc">{item.desc}</p>
-      </div>
 
-      <span className="ts-card-arrow-btn" aria-hidden="true">
-        <ArrowRight size={14} strokeWidth={2.6} />
-      </span>
+        <div className="ts-card-footer">
+          <span className="ts-card-arrow-btn" aria-hidden="true">
+            <ArrowRight size={14} strokeWidth={2.6} />
+          </span>
+        </div>
+      </div>
     </article>
   );
 }
