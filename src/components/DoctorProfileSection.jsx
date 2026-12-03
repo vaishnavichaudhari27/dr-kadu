@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HERO_DATA } from '../data/clinicData';
 import DoctorInfo from './DoctorInfo';
-import DoctorSignature from './DoctorSignature';
 import './DoctorProfileSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -93,7 +92,7 @@ export default function DoctorProfileSection({ onReadMore }) {
 
       <div className="dp-container">
         <div className="dp-grid">
-          {/* LEFT: Circular Dr. Preeti Kadu Portrait + Signature */}
+          {/* LEFT: Circular Dr. Preeti Kadu Portrait */}
           <div className="dp-left-col dp-portrait-anim">
             <div className="dp-circle-outer">
               <div className="dp-circle-inner">
@@ -105,7 +104,6 @@ export default function DoctorProfileSection({ onReadMore }) {
                 />
               </div>
             </div>
-            <DoctorSignature />
           </div>
 
           {/* CENTER: Meet Our Doctor, Name, Badge, Bio, 3 Credentials, Read More */}
