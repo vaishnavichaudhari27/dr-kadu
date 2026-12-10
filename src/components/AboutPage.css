@@ -1,0 +1,315 @@
+/* ==========================================================================
+   ABOUT US PAGE — SCOPED DESIGN SYSTEM (#FFFFFF, #173477, #2878D8, #D92332)
+   ========================================================================== */
+
+.about-page {
+  background: #ffffff;
+  color: #202a38;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.about-hero {
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf2;
+  padding: 40px 0 48px;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.about-breadcrumb button {
+  background: none;
+  border: none;
+  color: #2878d8;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.about-hero-title {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+.about-red {
+  color: #d92332;
+}
+
+.about-hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #64748b;
+  margin: 0 0 24px;
+  max-width: 560px;
+}
+
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.about-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #173477;
+}
+
+.about-highlight-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-hero-img-wrap {
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.about-hero-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.about-section {
+  padding: 52px 0;
+  background: #ffffff;
+}
+
+.about-doctor-clinic-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.about-doctor-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(23, 52, 119, 0.05);
+}
+
+.about-doctor-photo {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 14px;
+  background: #f2f7ff;
+}
+
+.about-section-heading {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 12px;
+}
+
+.about-doctor-role {
+  font-size: 15px;
+  font-weight: 700;
+  color: #202a38;
+  margin: 0 0 10px;
+}
+
+.about-body-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #64748b;
+  margin: 0 0 16px;
+}
+
+.about-cred-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.about-cred-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #173477;
+}
+
+.about-clinic-box {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(23, 52, 119, 0.05);
+}
+
+.about-btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #d92332;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.about-btn-red:hover {
+  background: #b81b28;
+}
+
+.about-doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.about-visiting-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  padding: 20px 14px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(23, 52, 119, 0.04);
+}
+
+.about-visiting-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #173477;
+  margin: 10px 0 0;
+}
+
+.about-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.about-award-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(23, 52, 119, 0.05);
+}
+
+.about-award-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #f2f7ff;
+  display: block;
+}
+
+.about-award-caption {
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #173477;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.about-feature-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(23, 52, 119, 0.04);
+}
+
+.about-feature-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #173477;
+  margin: 10px 0 0;
+  line-height: 1.4;
+}
+
+.about-cta-banner {
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 992px) {
+  .about-hero-grid,
+  .about-doctor-clinic-grid,
+  .about-doctor-card {
+    grid-template-columns: 1fr;
+  }
+  .about-doctors-grid,
+  .about-awards-grid,
+  .about-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-doctors-grid,
+  .about-awards-grid,
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
