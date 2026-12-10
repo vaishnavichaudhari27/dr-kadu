@@ -3,6 +3,7 @@ import { ArrowRight, Calendar, Mail, MapPin, Phone, Star, X } from 'lucide-react
 import { MIGRATED_PAGES, MIGRATED_POSTS } from '../data/migratedPages';
 import { CLINIC_INFO, HERO_DATA } from '../data/clinicData';
 import AboutPage from './AboutPage';
+import TreatmentsPage from './TreatmentsPage';
 import './PageView.css';
 
 const TREATMENT_SLUGS = new Set([
@@ -49,6 +50,10 @@ export default function PageView({ slug, onNavigate, onBookAppointment }) {
 
   if (cleanSlug === 'about') {
     return <AboutPage onNavigate={onNavigate} onBookAppointment={onBookAppointment} />;
+  }
+
+  if (cleanSlug === 'treatments') {
+    return <TreatmentsPage onNavigate={onNavigate} onBookAppointment={onBookAppointment} />;
   }
 
   const handleContactSubmit = (e) => {

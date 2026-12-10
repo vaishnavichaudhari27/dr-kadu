@@ -1,0 +1,248 @@
+/* ==========================================================================
+   TREATMENTS PAGE — SCOPED DESIGN (#FFFFFF, #173477, #2878D8, #D92332)
+   ========================================================================== */
+
+.tp-page {
+  background: #ffffff;
+  color: #202a38;
+}
+
+.tp-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.tp-hero {
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf2;
+  padding: 36px 0 40px;
+}
+
+.tp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.tp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.tp-breadcrumb button {
+  background: none;
+  border: none;
+  color: #2878d8;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.tp-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d92332;
+  margin-bottom: 6px;
+}
+
+.tp-title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.tp-subtitle {
+  font-size: 15.5px;
+  color: #64748b;
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.tp-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.tp-highlight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #173477;
+  line-height: 1.3;
+}
+
+.tp-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.tp-hero-visual img {
+  width: 100%;
+  max-width: 360px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid #e5eaf2;
+}
+
+.tp-grid-section {
+  padding: 40px 0 60px;
+  background: #ffffff;
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.tp-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(23, 52, 119, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.tp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(23, 52, 119, 0.1);
+}
+
+.tp-card-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #f2f7ff;
+  display: block;
+}
+
+.tp-card-body {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tp-card-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.tp-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #d92332;
+}
+
+.tp-cta-card {
+  grid-column: span 3;
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tp-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tp-cta-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 4px;
+}
+
+.tp-cta-sub {
+  font-size: 14.5px;
+  color: #64748b;
+  margin: 0 0 14px;
+}
+
+.tp-btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #d92332;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-btn-red:hover {
+  background: #b81b28;
+}
+
+@media (max-width: 1024px) {
+  .tp-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tp-cta-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .tp-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tp-grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-cta-card {
+    grid-column: span 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
