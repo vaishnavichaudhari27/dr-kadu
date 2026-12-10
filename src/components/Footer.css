@@ -3,9 +3,10 @@
    ========================================================================== */
 
 .cf-footer {
-  background: linear-gradient(180deg, #073b78 0%, #04224a 100%);
-  color: rgba(255, 255, 255, 0.94);
-  padding-top: 24px;
+  background: #ffffff;
+  color: #202a38;
+  border-top: 1px solid #e5eaf2;
+  padding-top: 40px;
 }
 
 .cf-container {
@@ -44,21 +45,32 @@
 }
 
 .cf-brand-name {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.3;
-  color: #ffffff;
+  color: #173477;
 }
 
 .cf-info-col {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 13px;
-  line-height: 1.48;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 13.5px;
+  line-height: 1.5;
+  border-left: 1px solid #e5eaf2;
   padding-left: 18px;
+  color: #202a38;
+}
+
+.cf-info-col a {
+  color: #173477;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cf-info-col a:hover {
+  color: #d92332;
 }
 
 .cf-icon-circle {

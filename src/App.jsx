@@ -123,8 +123,10 @@ export default function App() {
     setActiveTab(item.id);
     if (item.id === 'hero') {
       navigate('/');
-    } else if (item.id === 'doctor') {
+    } else if (item.id === 'about' || item.id === 'doctor') {
       navigate('/about/');
+    } else if (item.id === 'doctors') {
+      navigate('/doctors/');
     } else if (item.id === 'treatments') {
       navigate('/treatments/');
     } else if (item.id === 'testimonials') {
