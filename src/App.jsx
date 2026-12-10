@@ -8,7 +8,7 @@ import HeroSection from './components/HeroSection';
 import TreatmentsSection from './components/TreatmentsSection';
 import DoctorProfileSection from './components/DoctorProfileSection';
 import TestimonialsSection from './components/TestimonialsSection';
-import Footer from './components/Footer';
+import GlobalFooter from './components/GlobalFooter';
 import Modals from './components/Modals';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import PageView from './components/PageView';
@@ -178,7 +178,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer />
+      <GlobalFooter onNavigate={navigate} />
 
       <WhatsAppFloatingButton />
 

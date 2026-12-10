@@ -1,0 +1,258 @@
+/* ==========================================================================
+   GLOBAL FOOTER — PURE WHITE (#FFFFFF), NAVY (#173477), RED (#D92332)
+   ========================================================================== */
+
+.gf-footer {
+  background: #ffffff;
+  color: #202a38;
+  border-top: 1px solid #e5eaf2;
+  padding-top: 44px;
+}
+
+.gf-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.gf-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1.05fr 1.25fr 1.15fr;
+  gap: 28px;
+  padding-bottom: 36px;
+}
+
+.gf-col-divided {
+  border-left: 1px solid #e5eaf2;
+  padding-left: 24px;
+}
+
+.gf-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gf-logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.gf-brand-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #173477;
+  line-height: 1.25;
+}
+
+.gf-intro {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #64748b;
+  margin: 0 0 18px;
+}
+
+.gf-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gf-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.gf-social-btn:hover {
+  transform: translateY(-2px);
+}
+
+.gf-fb { background: #1877f2; }
+.gf-in { background: #0a66c2; }
+.gf-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+.gf-yt { background: #d92332; }
+
+.gf-heading {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  position: relative;
+}
+
+.gf-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 2.5px;
+  background: #d92332;
+  border-radius: 2px;
+}
+
+.gf-link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.gf-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13.5px;
+  color: #202a38;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gf-link-btn:hover {
+  color: #d92332;
+}
+
+.gf-contact-list {
+  display: grid;
+  gap: 14px;
+}
+
+.gf-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #202a38;
+}
+
+.gf-contact-item a {
+  color: #202a38;
+  text-decoration: none;
+  display: block;
+}
+
+.gf-contact-item a:hover {
+  color: #d92332;
+}
+
+.gf-timings-box {
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.gf-timings-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #173477;
+  margin: 0 0 14px;
+}
+
+.gf-timing-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #202a38;
+  margin-bottom: 12px;
+}
+
+.gf-timing-row:last-child {
+  margin-bottom: 0;
+}
+
+.gf-trust-strip {
+  background: #f2f7ff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.gf-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #173477;
+}
+
+.gf-bottom-bar {
+  background: #173477;
+  color: #ffffff;
+  padding: 14px 0;
+  font-size: 13px;
+}
+
+.gf-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gf-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gf-bottom-links a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.gf-bottom-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .gf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gf-col-divided {
+    border-left: none;
+    padding-left: 0;
+  }
+  .gf-trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .gf-grid,
+  .gf-trust-strip {
+    grid-template-columns: 1fr;
+  }
+  .gf-trust-item {
+    justify-content: flex-start;
+  }
+}
