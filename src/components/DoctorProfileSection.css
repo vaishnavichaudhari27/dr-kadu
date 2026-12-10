@@ -1,0 +1,418 @@
+/* ==========================================================================
+   DOCTOR PROFILE SECTION — KD NAVY, ROYAL BLUE, RED & ICE BLUE
+   ========================================================================== */
+
+.dp-section {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 45%, #eaf5ff 100%);
+  padding: 58px 0 96px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dp-bg-clinic {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54%;
+  height: 100%;
+  background-image: url('/dental-assets/doctor-clinic-interior.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.72;
+  z-index: -2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 74%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, rgba(0, 0, 0, 1) 74%);
+}
+
+.dp-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 45%, rgba(8, 120, 209, 0.14) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 249, 255, 0.86) 52%, rgba(234, 245, 255, 0.14) 100%);
+  pointer-events: none;
+}
+
+.dp-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* 3-Column Composition: Left Portrait | Center Info | Right 3D Tooth */
+.dp-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr 270px;
+  align-items: center;
+  gap: 30px;
+}
+
+/* LEFT: Circular Doctor Portrait + Signature */
+.dp-left-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dp-circle-outer {
+  width: 306px;
+  height: 306px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #d92525 0%, #ef3a3a 28%, #0878d1 68%, #6cb8ff 100%);
+  box-shadow:
+    -10px 0 32px rgba(217, 37, 37, 0.26),
+    10px 0 34px rgba(8, 120, 209, 0.3),
+    0 18px 40px rgba(7, 59, 120, 0.16);
+}
+
+.dp-circle-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  background: #eaf5ff;
+}
+
+.dp-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 0%;
+  transform: scale(1.08);
+  transform-origin: 47% 2%;
+}
+
+.dp-signature-wrap {
+  position: relative;
+  z-index: 6;
+  margin-top: -24px;
+  transform: rotate(-8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.dp-signature-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(7, 59, 120, 0.85);
+  line-height: 1;
+}
+
+.dp-signature-line {
+  width: 120px;
+  height: 10px;
+  margin-top: 2px;
+}
+
+/* CENTER: Meet Our Doctor Info */
+.dp-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dp-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.dp-red-line {
+  width: 96px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #d92525);
+}
+
+.dp-red-line.is-right {
+  background: linear-gradient(90deg, #d92525, transparent);
+}
+
+.dp-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(90deg, #073b78 0%, #0878d1 100%);
+  box-shadow: 0 6px 16px rgba(7, 59, 120, 0.24);
+}
+
+.dp-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 800;
+  font-style: italic;
+  color: #073b78;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+
+.dp-name span {
+  color: #d92525;
+}
+
+.dp-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dp-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 22px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, #073b78 0%, #0878d1 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 18px rgba(8, 120, 209, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dp-spec-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(8, 120, 209, 0.36);
+}
+
+.dp-spec-slash {
+  width: 4px;
+  height: 22px;
+  background: #d92525;
+  transform: skewX(-22deg);
+  border-radius: 2px;
+}
+
+.dp-spec-line {
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, #d92525, transparent);
+}
+
+.dp-bio {
+  position: relative;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #102b50;
+  max-width: 610px;
+  padding-left: 14px;
+  border-left: 3px solid #d92525;
+  margin-bottom: 20px;
+}
+
+/* 3 Horizontal Credential Cards */
+.dp-credentials-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 630px;
+  margin-bottom: 22px;
+}
+
+.dp-cred-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 120, 209, 0.22);
+  border-radius: 16px;
+  padding: 11px 12px;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(7, 59, 120, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.dp-cred-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 120, 209, 0.45);
+  box-shadow: 0 12px 26px rgba(8, 120, 209, 0.16);
+}
+
+.dp-cred-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eaf5ff;
+  color: #073b78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dp-cred-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.dp-cred-text strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #073b78;
+}
+
+.dp-cred-text span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #476282;
+  margin-top: 2px;
+}
+
+/* Read More Button */
+.dp-cta-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.dp-read-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef3a3a 0%, #d92525 58%, #b01818 100%);
+  box-shadow: 0 10px 26px rgba(217, 37, 37, 0.36);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dp-read-more-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(217, 37, 37, 0.48), 0 0 18px rgba(8, 120, 209, 0.24);
+}
+
+/* RIGHT: 3D Dental Tooth Visual */
+.dp-right-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-tooth-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(8, 120, 209, 0.24) 48%, transparent 74%);
+  filter: blur(18px);
+  z-index: 0;
+}
+
+.dp-3d-tooth-img {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 275px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 56%, transparent 90%);
+  mask-image: radial-gradient(ellipse 74% 78% at 50% 50%, #000 56%, transparent 90%);
+  filter: contrast(1.06) drop-shadow(0 12px 24px rgba(8, 120, 209, 0.25));
+}
+
+.dp-tooth-pedestal {
+  position: relative;
+  z-index: 1;
+  width: 210px;
+  height: 26px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(8, 120, 209, 0.55) 60%, rgba(7, 59, 120, 0.25) 100%);
+  border: 2px solid rgba(108, 184, 255, 0.8);
+  box-shadow: 0 8px 24px rgba(8, 120, 209, 0.35);
+}
+
+/* Bottom Layered Red-White-Blue Waves */
+.dp-wave-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  line-height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dp-wave-bottom svg {
+  width: 100%;
+  height: 82px;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .dp-grid {
+    grid-template-columns: 280px 1fr 220px;
+    gap: 22px;
+  }
+  .dp-circle-outer {
+    width: 264px;
+    height: 264px;
+  }
+}
+
+@media (max-width: 980px) {
+  .dp-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .dp-signature-text {
+    color: #073b78;
+    text-shadow: none;
+  }
+  .dp-right-col {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dp-container {
+    padding: 0 16px;
+  }
+  .dp-credentials-row {
+    grid-template-columns: 1fr;
+  }
+  .dp-red-line {
+    display: none;
+  }
+  .dp-wave-bottom svg {
+    height: 54px;
+  }
+}

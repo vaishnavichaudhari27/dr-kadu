@@ -1,0 +1,378 @@
+/* ==========================================================================
+   TREATMENTS SECTION — 6-CARD SINGLE-ROW LUXURY DENTAL LAYOUT
+   ========================================================================== */
+
+.ts-section {
+  position: relative;
+  background: linear-gradient(180deg, #eaf5ff 0%, #f5f9ff 45%, #ffffff 100%);
+  padding: 36px 0 44px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ts-bg-clinic {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 250px;
+  background-image: url('/dental-assets/doctor-clinic-interior.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  z-index: -2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 48%, rgba(0, 0, 0, 0.95) 100%),
+    linear-gradient(180deg, #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 48%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.ts-bg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 25%, rgba(8, 120, 209, 0.06) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+/* Softly Blended Background 3D Tooth */
+.ts-floating-tooth-wrap {
+  position: absolute;
+  top: 16px;
+  left: 2.5%;
+  width: 240px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.ts-floating-tooth-img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: blur(0.4px);
+}
+
+.ts-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.ts-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.ts-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.ts-red-line {
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #d92525);
+}
+
+.ts-red-line.is-right {
+  background: linear-gradient(90deg, #d92525, transparent);
+}
+
+.ts-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(90deg, #073b78 0%, #0878d1 100%);
+  box-shadow: 0 5px 14px rgba(7, 59, 120, 0.22);
+}
+
+.ts-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  font-style: italic;
+  color: #073b78;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.ts-title span {
+  color: #d92525;
+}
+
+.ts-subtitle {
+  font-size: 14px;
+  color: #102b50;
+  opacity: 0.86;
+}
+
+/* 6-Column Compact Equal-Height Grid */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ts-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(8, 120, 209, 0.14);
+  box-shadow: 0 8px 20px rgba(7, 59, 120, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 318px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ts-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(8, 120, 209, 0.36);
+  box-shadow: 0 14px 28px rgba(7, 59, 120, 0.14);
+}
+
+/* ~50-55% Card Height Image */
+.ts-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 148px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #eaf5ff;
+}
+
+.ts-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ts-card:hover .ts-card-img {
+  transform: scale(1.06);
+}
+
+.ts-card-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 24px;
+  pointer-events: none;
+}
+
+.ts-card-body {
+  position: relative;
+  flex: 1;
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smaller Professional Blue Circular Icons */
+.ts-card-icon-badge {
+  position: absolute;
+  top: -20px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1990f0 0%, #073b78 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(7, 59, 120, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s ease;
+}
+
+.ts-card-icon-badge svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ts-card:hover .ts-card-icon-badge {
+  transform: scale(1.06);
+}
+
+.ts-card-head {
+  padding-left: 42px;
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ts-card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #073b78;
+}
+
+.ts-card-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #073b78;
+  margin-top: 1px;
+}
+
+.ts-card-red-line {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #d92525;
+  margin: 7px 0 6px;
+}
+
+.ts-card-desc {
+  font-size: 12.5px;
+  line-height: 1.44;
+  color: #476282;
+  margin-bottom: 10px;
+}
+
+.ts-card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+/* Red Circular Arrow Button */
+.ts-card-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef3a3a 0%, #d92525 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(217, 37, 37, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ts-card:hover .ts-card-arrow-btn {
+  transform: translateX(3px);
+  box-shadow: 0 6px 14px rgba(217, 37, 37, 0.38);
+}
+
+/* Compact View All Button */
+.ts-cta-wrap {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.ts-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef3a3a 0%, #d92525 58%, #b01818 100%);
+  box-shadow: 0 10px 22px rgba(217, 37, 37, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ts-view-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(217, 37, 37, 0.4);
+}
+
+/* Smooth & Elegant Bottom Corner Waves */
+.ts-wave-left,
+.ts-wave-right {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.ts-wave-left {
+  left: 0;
+  width: 280px;
+  height: 58px;
+}
+
+.ts-wave-right {
+  right: 0;
+  width: 340px;
+  height: 64px;
+}
+
+.ts-wave-left svg,
+.ts-wave-right svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1280px) {
+  .ts-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ts-floating-tooth-wrap,
+  .ts-red-line {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ts-container {
+    padding: 0 16px;
+  }
+  .ts-grid {
+    grid-template-columns: 1fr;
+  }
+  .ts-wave-left,
+  .ts-wave-right {
+    width: 180px;
+    height: 55px;
+  }
+}
