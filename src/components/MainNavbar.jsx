@@ -13,7 +13,6 @@ import { ALL_CLINIC_TREATMENTS, CLINIC_INFO } from '../data/clinicData';
 const HEADER_NAV_ITEMS = [
   { label: 'Home', id: 'hero', hasHomeIcon: true },
   { label: 'About', id: 'about' },
-  { label: 'Our Doctors', id: 'doctors' },
   { label: 'Treatments', id: 'treatments', hasDropdown: true },
   { label: 'Blog', id: 'blog' },
   { label: 'News', id: 'news' },
