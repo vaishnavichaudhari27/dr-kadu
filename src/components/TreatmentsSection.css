@@ -4,8 +4,8 @@
 
 .ts-section {
   position: relative;
-  background: linear-gradient(180deg, #eaf5ff 0%, #f5f9ff 45%, #ffffff 100%);
-  padding: 36px 0 44px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 50%, #ffffff 100%);
+  padding: 56px 0 64px;
   overflow: hidden;
   isolation: isolate;
 }

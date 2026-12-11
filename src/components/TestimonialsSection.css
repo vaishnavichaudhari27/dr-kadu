@@ -4,8 +4,8 @@
 
 .tm-section {
   position: relative;
-  background: linear-gradient(180deg, #eaf5ff 0%, #f5f9ff 52%, #ffffff 100%);
-  padding: 58px 0 104px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 52%, #ffffff 100%);
+  padding: 64px 0 104px;
   overflow: hidden;
   isolation: isolate;
 }
