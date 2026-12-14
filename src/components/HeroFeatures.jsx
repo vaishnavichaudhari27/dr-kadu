@@ -1,4 +1,4 @@
-import { Heart, Settings } from 'lucide-react';
+import { Settings, Users } from 'lucide-react';
 import { HERO_DATA } from '../data/clinicData';
 
 function ToothOutlineIcon() {
@@ -13,7 +13,7 @@ export default function HeroFeatures() {
   const renderIcon = (id) => {
     if (id === 'team') return <ToothOutlineIcon />;
     if (id === 'tech') return <Settings size={19} strokeWidth={1.9} />;
-    return <Heart size={19} strokeWidth={1.9} />;
+    return <Users size={19} strokeWidth={1.9} />;
   };
 
   return (

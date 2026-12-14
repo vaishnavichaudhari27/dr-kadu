@@ -11,15 +11,14 @@ import {
 import { ALL_CLINIC_TREATMENTS, CLINIC_INFO } from '../data/clinicData';
 
 const HEADER_NAV_ITEMS = [
-  { label: 'Home', id: 'hero', hasHomeIcon: true },
+  { label: 'Home', id: 'hero' },
   { label: 'About', id: 'about' },
   { label: 'Treatments', id: 'treatments', hasDropdown: true },
   { label: 'Blog', id: 'blog' },
   { label: 'News', id: 'news' },
   { label: 'Events', id: 'events' },
   { label: 'Smile Gallery', id: 'gallery' },
-  { label: 'Testimonials', id: 'testimonials' },
-  { label: 'Contact Us', id: 'contact' },
+  { label: 'Testimonial', id: 'testimonials' },
 ];
 
 export default function MainNavbar({

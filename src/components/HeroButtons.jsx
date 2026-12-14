@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, Play } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronRight } from 'lucide-react';
 
 export default function HeroButtons({ onBookAppointment, onViewTreatments }) {
   return (
@@ -20,7 +20,7 @@ export default function HeroButtons({ onBookAppointment, onViewTreatments }) {
       >
         <span>View Treatments</span>
         <span className="btn-play-circle">
-          <Play size={10} fill="currentColor" />
+          <ChevronRight size={12} strokeWidth={2.6} />
         </span>
       </button>
     </div>

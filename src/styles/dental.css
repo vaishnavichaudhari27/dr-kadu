@@ -1212,3 +1212,160 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   HOME PAGE HERO REDESIGN (Reference Image Match + Soft Pastel Background)
+   ========================================================================== */
+.hero-section {
+  min-height: calc(100vh - 108px) !important;
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-composite-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top right;
+  display: block;
+}
+
+.hero-section .hero-grid {
+  grid-template-columns: 1.02fr 1.08fr !important;
+  gap: 28px !important;
+  align-items: center !important;
+}
+
+.hero-section .hero-right {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 340px;
+}
+
+.hero-section .btn-view-treatments {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #083568 !important;
+  border: 1.5px solid #083568 !important;
+}
+
+.hero-section .doctor-exp-pill {
+  display: none !important;
+}
+
+.hero-clinic-curve-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 410px;
+  border-radius: 210px 24px 24px 210px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(8, 53, 104, 0.12);
+  border: 4px solid rgba(255, 255, 255, 0.85);
+}
+
+.hero-clinic-interior-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-doctor-cutout-wrap {
+  position: absolute;
+  right: 16px;
+  bottom: -10px;
+  width: 285px;
+  height: 415px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-doctor-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 16px 16px 0 0;
+  filter: drop-shadow(0 12px 24px rgba(8, 53, 104, 0.18));
+}
+
+.hero-section .doctor-info-card {
+  position: absolute;
+  right: 18px;
+  bottom: -24px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 8px 14px;
+  transform: scale(0.86);
+  transform-origin: bottom right;
+  box-shadow: 0 10px 24px rgba(8, 53, 104, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.hero-section .stats-bar-wrap {
+  margin-top: 24px !important;
+}
+
+.hero-section .stats-glass-bar {
+  background: #083568 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 24px rgba(8, 53, 104, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 22px !important;
+  min-height: 0 !important;
+}
+
+.hero-section .stat-item {
+  padding: 2px 10px !important;
+}
+
+.hero-section .stat-icon-wrap {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.hero-section .stat-value-row {
+  color: #ffffff !important;
+  font-size: 1.12rem !important;
+  line-height: 1.15 !important;
+}
+
+.hero-section .stat-label {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 0.75rem !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 1024px) {
+  .hero-section .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-section .hero-right {
+    justify-content: center;
+    min-height: 360px;
+  }
+  .hero-clinic-curve-wrap {
+    height: 340px;
+    border-radius: 28px;
+  }
+  .hero-doctor-cutout-wrap {
+    width: 220px;
+    height: 320px;
+  }
+}
