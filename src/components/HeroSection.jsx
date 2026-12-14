@@ -48,8 +48,14 @@ export default function HeroSection({ onBookAppointment, onViewTreatments }) {
             />
           </div>
 
-          {/* RIGHT: Space over Dr. Preeti Kadu */}
-          <div className="hero-right" />
+          {/* RIGHT: Mobile-only clear doctor portrait (hidden on desktop) */}
+          <div className="hero-right">
+            <img
+              src={HERO_DATA.doctorImage}
+              alt="Dr. Preeti Kadu - Cosmetic and Aesthetic Dentist"
+              className="hero-mobile-doctor-img"
+            />
+          </div>
         </div>
 
         {/* BOTTOM: Wide Rounded Navy Blue Statistics Bar */}

@@ -1352,6 +1352,10 @@
   line-height: 1.2 !important;
 }
 
+.hero-mobile-doctor-img {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .hero-section .hero-grid {
     grid-template-columns: 1fr !important;
@@ -1365,13 +1369,27 @@
   .hero-section {
     min-height: auto !important;
     padding: 24px 0 28px !important;
+    background: linear-gradient(135deg, #eef6ff 0%, #f1effc 50%, #eaf8f4 100%) !important;
   }
-  .hero-section .hero-bg-layer::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(238, 246, 255, 0.9) 0%, rgba(241, 239, 252, 0.85) 100%);
-    pointer-events: none;
+  .hero-composite-bg-img {
+    display: none !important;
+  }
+  .hero-section .hero-right {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    min-height: auto !important;
+    margin-top: 8px;
+  }
+  .hero-mobile-doctor-img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(8, 53, 104, 0.14);
+    object-fit: cover;
+    object-position: top center;
   }
   .hero-section .hero-title {
     font-size: 2rem !important;
