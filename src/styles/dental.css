@@ -1304,7 +1304,7 @@
 .hero-section .doctor-info-card {
   position: absolute;
   right: 18px;
-  bottom: -24px;
+  bottom: -56px;
   z-index: 5;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
