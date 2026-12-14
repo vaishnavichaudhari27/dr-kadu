@@ -1,7 +1,6 @@
 import { HERO_DATA } from '../data/clinicData';
 import HeroFeatures from './HeroFeatures';
 import HeroButtons from './HeroButtons';
-import DoctorInfoCard from './DoctorInfoCard';
 import StatisticsPanel from './StatisticsPanel';
 
 /**
@@ -49,10 +48,8 @@ export default function HeroSection({ onBookAppointment, onViewTreatments }) {
             />
           </div>
 
-          {/* RIGHT: Floating Doctor Info Card positioned over Dr. Preeti Kadu */}
-          <div className="hero-right">
-            <DoctorInfoCard />
-          </div>
+          {/* RIGHT: Space over Dr. Preeti Kadu */}
+          <div className="hero-right" />
         </div>
 
         {/* BOTTOM: Wide Rounded Navy Blue Statistics Bar */}
