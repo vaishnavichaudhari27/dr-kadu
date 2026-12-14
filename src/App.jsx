@@ -45,68 +45,7 @@ export default function App() {
         .from('.hero-sub-anim', { y: 18, opacity: 0, duration: 0.45 }, '-=0.28')
         .from('.hero-feature-item', { y: 16, opacity: 0, duration: 0.4, stagger: 0.08 }, '-=0.24')
         .from('.hero-cta-anim', { y: 16, opacity: 0, duration: 0.45 }, '-=0.22')
-        .from('.hero-tooth-anim', { scale: 0.88, opacity: 0, duration: 0.65 }, '-=0.55')
-        .from('.hero-portrait-anim', { scale: 0.9, opacity: 0, duration: 0.65 }, '-=0.55')
-        .from('.hero-card-anim', { x: 24, opacity: 0, duration: 0.5 }, '-=0.35')
         .from('.hero-stats-anim', { y: 26, opacity: 0, duration: 0.55 }, '-=0.3');
-
-      // Continuous subtle animations
-      gsap.to('.hero-3d-tooth-img', {
-        y: -10,
-        duration: 3.4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.orbit-blue', {
-        rotation: 360,
-        duration: 24,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      gsap.to('.orbit-red', {
-        rotation: -360,
-        duration: 30,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      gsap.to('.hero-glow-circle', {
-        scale: 1.022,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.hero-bg-photo', {
-        scale: 1.06,
-        xPercent: -1.2,
-        duration: 18,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.streak-1', {
-        x: 60,
-        opacity: 0.55,
-        duration: 6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      gsap.to('.streak-2', {
-        x: -50,
-        opacity: 0.45,
-        duration: 7.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
     }, rootRef);
 
     return () => ctx.revert();
